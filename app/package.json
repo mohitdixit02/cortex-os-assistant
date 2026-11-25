@@ -53,7 +53,8 @@
     "win": {
       "target": "nsis",
       "icon": "public/assets/icon.ico",
-      "artifactName": "Cortex-OS-Windows-Setup-${version}.${ext}"
+      "artifactName": "Cortex-OS-Windows-Setup-${version}.${ext}",
+      "signExts": []
     },
     "mac": {
       "target": "dmg",

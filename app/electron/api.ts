@@ -57,12 +57,12 @@ export function registerIpcHandlers() {
       },
     });
 
-    // Some Google OAuth flows might require a specific User-Agent
-    authWindow.webContents.setUserAgent(
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-    );
+    // Use a modern Firefox user-agent so Google OAuth does not block the embedded window
+    const customUserAgent =
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:130.0) Gecko/20100101 Firefox/130.0";
+    authWindow.webContents.setUserAgent(customUserAgent);
 
-    authWindow.loadURL(url);
+    authWindow.loadURL(url, { userAgent: customUserAgent });
     authWindow.once("ready-to-show", () => authWindow.show());
 
     return new Promise((resolve) => {
@@ -90,4 +90,3 @@ export function registerIpcHandlers() {
 }
 
 export { audioManager };
-
