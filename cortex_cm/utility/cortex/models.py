@@ -36,7 +36,7 @@ models = {
         "temperature":0.5,
     },
     "planner":{
-        "name":"Qwen/Qwen2.5-7B-Instruct",
+        "name":"Qwen/Qwen2.5-72B-Instruct",
         "task":"conversational",
         "max_new_tokens":1024,
         "temperature":0.2,
