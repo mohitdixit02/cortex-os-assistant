@@ -52,10 +52,15 @@ export function useThreads() {
   };
 }
 
-export function useMessages(threadId: string | null) {
+export function useMessages(threadId: string | null, refreshInterval: number = 0) {
   const { data, error, mutate } = useSWR<Message[]>(
     threadId ? `/api/v1/chat/threads/${threadId}/messages` : null,
-    (url: string) => apiClient<Message[]>(url)
+    (url: string) => apiClient<Message[]>(url),
+    {
+      refreshInterval,
+      revalidateOnFocus: true,
+      dedupingInterval: 1000,
+    }
   );
 
   return {

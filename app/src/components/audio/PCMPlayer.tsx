@@ -19,16 +19,20 @@ export const usePCMPlayer = () => {
     });
 
     const reInitializePlayer = useCallback(async (audioConfig?: AudioConfig) => {
+        if (audioConfig) {
+            const isSameConfig =
+                audioConfigRef.current.codec === audioConfig.codec &&
+                audioConfigRef.current.sampleRate === audioConfig.sampleRate &&
+                audioConfigRef.current.channels === audioConfig.channels;
+            audioConfigRef.current = audioConfig;
+            if (isSameConfig && playerRef.current) {
+                return;
+            }
+        }
         console.log("Resetting PCM Player");
         if (playerRef.current) {
             playerRef.current.destroy();
             playerRef.current = null;
-        }
-
-        // Update audio configuration if provided
-        if (audioConfig) {
-            audioConfigRef.current = audioConfig;
-            console.log("Audio Config Ref:", audioConfigRef.current);
         }
     }, []);
 
@@ -79,9 +83,18 @@ export const usePCMPlayer = () => {
         playerRef.current.feed(chunk);
     }, [ensurePlayer]);
 
+    const stopPlayer = useCallback(async () => {
+        console.log("Stopping and clearing PCM Player buffer");
+        if (playerRef.current) {
+            playerRef.current.destroy();
+            playerRef.current = null;
+        }
+    }, []);
+
     return {
         reInitializePlayer,
         feedPcm,
-        ensurePlayer
+        ensurePlayer,
+        stopPlayer
     };
 }

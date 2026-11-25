@@ -16,9 +16,52 @@ import { apiClient } from "../utility/apiClient";
 import { useThreads } from "../hooks/useApi";
 
 export default function Home() {
-  const { user, activeThreadId } = useAppContext();
-  const { messages, mutate: mutateMessages, isLoading: messagesLoading } = useMessages(activeThreadId);
+  const { user, activeThreadId, isConversationActive: isContextConversationActive } = useAppContext();
   const { threads, mutate: mutateThreads } = useThreads();
+
+  const [pollInterval, setPollInterval] = useState(0);
+  const { messages, mutate: mutateMessages, isLoading: messagesLoading } = useMessages(
+    activeThreadId,
+    pollInterval
+  );
+
+  const handleAutoRefresh = useCallback(() => {
+    mutateMessages();
+    mutateThreads();
+  }, [mutateMessages, mutateThreads]);
+
+  const backendUrl = useMemo(() => process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000", []);
+  
+  const {
+    startAudioStream,
+    endAudioStream,
+    isConversationActive,
+    aiState
+  } = useWebSocket(backendUrl.replace(/^http/, "ws") + "/ws", {
+    onFinishSpeaking: handleAutoRefresh
+  });
+
+  // Enable fast polling while conversation is active
+  useEffect(() => {
+    if (isConversationActive || isContextConversationActive) {
+      setPollInterval(2500);
+    } else {
+      setPollInterval(0);
+    }
+  }, [isConversationActive, isContextConversationActive]);
+
+  // Auto-refresh messages when AI returns to STANDBY after processing/speaking
+  const prevAiStateRef = useRef(aiState);
+  useEffect(() => {
+    if (
+      prevAiStateRef.current !== aiState &&
+      aiState === AIState.STANDBY &&
+      (prevAiStateRef.current === AIState.SPEAKING || prevAiStateRef.current === AIState.PROCESSING)
+    ) {
+      handleAutoRefresh();
+    }
+    prevAiStateRef.current = aiState;
+  }, [aiState, handleAutoRefresh]);
 
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [newTitle, setNewTitle] = useState("");
@@ -44,15 +87,6 @@ export default function Home() {
       console.error("Failed to update thread summary", err);
     }
   };
-
-  const backendUrl = useMemo(() => process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000", []);
-  
-  const {
-    startAudioStream,
-    endAudioStream,
-    isConversationActive,
-    aiState
-  } = useWebSocket(backendUrl.replace(/^http/, "ws") + "/ws");
 
   return (
     <div style={{

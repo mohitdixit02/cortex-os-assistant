@@ -10,6 +10,9 @@ import {
 
 export const useWebSocket = (
     baseUrl?: string,
+    options?: {
+        onFinishSpeaking?: () => void;
+    }
 ) => {
     if (!baseUrl) {
         throw new Error("WebSocket base URL is required");
@@ -64,6 +67,9 @@ export const useWebSocket = (
 
         // detach - used to remove the audio listener when the stream ends or component unmounts
         const detach = await attachAudioListener(() => {
+            if (options?.onFinishSpeaking) {
+                options.onFinishSpeaking();
+            }
             if (wasForceOpenedRef.current) {
                 console.log("Forced audio socket detected: closing after playback drain.");
                 endAudioStream();
@@ -117,6 +123,10 @@ export const useWebSocket = (
                     pauseOnHover: true,
                     draggable: true,
                 });
+
+                if (options?.onFinishSpeaking) {
+                    options.onFinishSpeaking();
+                }
             }
 
             if (data.type === "audio_socket" && data.stage === "open_request") {

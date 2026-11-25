@@ -94,6 +94,18 @@ export const useAudioWebSocket = (
             const interruptionHandler = (res: MicStreamRes) => {
                 if (res.event === "speech-start") {
                     setAiState(AIState.LISTENING);
+                    if (playbackDrainTimerRef.current) {
+                        clearTimeout(playbackDrainTimerRef.current);
+                        playbackDrainTimerRef.current = null;
+                    }
+                    streamPlaybackRef.current = {
+                        streamId: null,
+                        sampleRate: 24000,
+                        channels: 1,
+                        bytesPerSample: 4,
+                        firstChunkAtMs: 0,
+                        totalSamples: 0,
+                    };
                 } else if (res.event === "speech-end") {
                     // Stay in LISTENING or wait for ANALYZING/PROCESSING from backend
                 }

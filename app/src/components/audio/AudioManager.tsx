@@ -37,7 +37,7 @@ export const useAudioManager = () => {
     const playingRef = useRef(false);
 
     // PCM Player
-    const { reInitializePlayer, feedPcm } = usePCMPlayer();
+    const { reInitializePlayer, feedPcm, stopPlayer } = usePCMPlayer();
 
     // References for mic event listeners so we can detach them later
     const detachMicChunkRef = useRef<(() => void) | null>(null);
@@ -81,7 +81,8 @@ export const useAudioManager = () => {
 
     const pauseAudio = useCallback(async () => {
         playingRef.current = false;
-    }, []);
+        await stopPlayer();
+    }, [stopPlayer]);
 
     const startRecording = useCallback(async (
         chunkHandler: (chunk: ArrayBuffer) => void,
@@ -148,11 +149,13 @@ export const useAudioManager = () => {
 
     const playAudio = useCallback(async (audio: ArrayBuffer | Blob) => {
         if (!audio || (!(audio instanceof Blob) && !(audio instanceof ArrayBuffer))) return; 
-        const chunk = audio instanceof Blob ? await audio.arrayBuffer() : audio;
-        if (!isUserSpeaking.current) {
-            playingRef.current = true;
-            await feedPcm(chunk); // PCM Player will handle the chunk and play it
+        if (isUserSpeaking.current) {
+            console.log("Dropping incoming audio chunk: user is speaking");
+            return;
         }
+        const chunk = audio instanceof Blob ? await audio.arrayBuffer() : audio;
+        playingRef.current = true;
+        await feedPcm(chunk); // PCM Player will handle the chunk and play it
     }, [feedPcm]);
     
     const closeAudioPlayer = useCallback(async () => {

@@ -1,8 +1,8 @@
 const { RealTimeVAD } = require("@ericedouard/vad-node-realtime");
 
 const thresholdConfig = {
-    positiveSpeechThreshold: 0.5,
-    negativeSpeechThreshold: 0.45,
+    positiveSpeechThreshold: 0.6,
+    negativeSpeechThreshold: 0.4,
     sampleRate: 16000,
     frameSize: 1536
 };

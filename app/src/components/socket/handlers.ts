@@ -51,6 +51,14 @@ export const handleAudioMessage = async (
         
         // Handle Interruption States
         if (data.type === EVENT_TYPE_INTERRUPTION) {
+            if (data.stage === "started") {
+                setAiState(AIState.LISTENING);
+                if (playbackDrainTimerRef.current) {
+                    clearTimeout(playbackDrainTimerRef.current);
+                    playbackDrainTimerRef.current = null;
+                }
+                return;
+            }
             if (data.stage === EVENT_STAGE_WAITING) {
                 setAiState(AIState.ANALYZING);
                 return;
