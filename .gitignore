@@ -22,3 +22,15 @@ dist/
 temp.md
 postgres_data/
 redis_data/
+*.log
+*.tsbuildinfo
+*.zip
+
+# media & recording binaries (videos hosted on YouTube)
+*.mp4
+*.mkv
+*.mov
+
+# recording guides & scratch drafts
+docs/
+presentation/*.md

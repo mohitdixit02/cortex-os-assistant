@@ -4,6 +4,15 @@
 </p>
 Advanced, memory-aware personal operating system assistant which seamlessly listens to user queries via audio, transcribes them into text, and leverages powerful LangGraph workflows to generate intelligent responses. Unlike traditional assistants, Cortex can understand the gap between conversations, align responses based on user past emotional profile and mood-specific behaviour, making it a truly proactive personal assistant.
 
+## 🎬 Video Walkthroughs & Architecture Decks
+
+| Feature / Topic | Video Walkthrough | Presentation Slides (PDF) |
+| :--- | :--- | :--- |
+| **Product Walkthrough & Live Demo** | [▶️ Watch Demo on YouTube](https://youtu.be/saGWyuX6UG8) | [📄 View Slides (PDF)](presentation/Cortex%20Walkthrough.pdf) |
+| **System Architecture Deep Dive** | [▶️ Watch Deep Dive on YouTube](https://youtu.be/DGJP7NwrwxU) | [📄 View Architecture Deck (PDF)](presentation/Cortex%20Architecture%20Walkthrough.pdf) |
+
+> 💡 *Click the slide links above to read the presentation decks directly inside GitHub's built-in PDF viewer.*
+
 ## Key Features
 
 ### Memory-Aware Conversations
@@ -65,6 +74,7 @@ The repository is divided into distinct, purpose-built modules. **For detailed t
 *   **[cortex_core/](cortex_core/README.md)** - The "brain" of the assistant. Runs the LangGraph workflows, implements Maximal Marginal Relevance (MMR) for context retrieval, handles memory retrieval and building, and dynamically adjusts response tones based on time and user mood.
 *   **[cortex_event_tool/](cortex_event_tool/README.md)** - The precise, cron-driven background worker. Monitors Redis for scheduled reminders and injects them into the queue at the perfect time.
 *   **[cortex_cm/](cortex_cm/README.md)** - The Common Module. Centralizes database schemas (SQLModel), Redis client configurations, and global AI model loaders.
+*   **[presentation/](presentation/)** - Presentation decks (PDFs), recording scripts, and system storyboard guides.
 
 ## Quick Start / Setup
 
