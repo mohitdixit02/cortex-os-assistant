@@ -8,10 +8,8 @@ Advanced, memory-aware personal operating system assistant which seamlessly list
 
 | Feature / Topic | Video Walkthrough | Presentation Slides (PDF) |
 | :--- | :--- | :--- |
-| **Product Walkthrough & Live Demo** | [▶️ Watch Demo on YouTube](https://youtu.be/saGWyuX6UG8) | [📄 View Slides (PDF)](presentation/Cortex%20Walkthrough.pdf) |
-| **System Architecture Deep Dive** | [▶️ Watch Deep Dive on YouTube](https://youtu.be/DGJP7NwrwxU) | [📄 View Architecture Deck (PDF)](presentation/Cortex%20Architecture%20Walkthrough.pdf) |
-
-> 💡 *Click the slide links above to read the presentation decks directly inside GitHub's built-in PDF viewer.*
+| **Product Walkthrough & Live Demo** | [ Watch Demo on YouTube](https://youtu.be/saGWyuX6UG8) | [ View Slides (PDF)](presentation/Cortex%20Walkthrough.pdf) |
+| **System Architecture Deep Dive** | [ Watch Deep Dive on YouTube](https://youtu.be/DGJP7NwrwxU) | [ View Architecture Deck (PDF)](presentation/Cortex%20Architecture%20Walkthrough.pdf) |
 
 ## Key Features
 
